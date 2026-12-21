@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">DreamHomes property image</title>
+  <desc id="desc">Illustration of a welcoming contemporary home.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#dce8df"/><stop offset="1" stop-color="#f2e7d4"/></linearGradient>
+    <linearGradient id="home" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c8ad"/></linearGradient>
+    <linearGradient id="window" x2="1" y2="1"><stop stop-color="#7a9c8e"/><stop offset="1" stop-color="#31584c"/></linearGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#bg)"/>
+  <circle cx="960" cy="135" r="66" fill="#edc989" opacity=".86"/>
+  <path d="M0 500c190-90 322-74 480-19 172 60 313 47 469-18 104-43 183-48 251-31v328H0z" fill="#91a58a"/>
+  <path d="M0 620c230-96 423-59 610-11 196 50 358 38 590-28v179H0z" fill="#536f58"/>
+  <g fill="#3f634e">
+    <path d="M142 530c9-69 7-113-1-159 34 25 58 52 71 84 7-47 28-84 59-115-3 47 0 89 15 130 23-34 51-54 86-66-22 37-37 78-46 126z"/>
+    <path d="M938 526c10-74 5-119-3-168 36 27 60 54 74 87 7-50 29-91 62-124-3 51 0 96 16 140 24-37 54-59 91-72-24 40-39 84-49 137z"/>
+  </g>
+  <path d="m326 355 274-180 276 180-27 39-249-161-249 161z" fill="#40564a"/>
+  <path d="M370 382 600 233l231 149v236H370z" fill="url(#home)"/>
+  <path d="M600 233v385h231V382z" fill="#d7c6aa"/>
+  <path d="M409 413h164v205H409z" fill="url(#window)"/>
+  <path d="M428 432h126v167H428z" fill="#b8d0c2" opacity=".55"/>
+  <path d="M490 413v205M409 514h164" stroke="#f7efdf" stroke-width="11"/>
+  <path d="M622 410h168v208H622z" fill="url(#window)"/>
+  <path d="M638 428h136v173H638z" fill="#acc6b8" opacity=".48"/>
+  <path d="M705 410v208" stroke="#f7efdf" stroke-width="10"/>
+  <path d="M356 618h497v20H356z" fill="#697262"/>
+  <path d="M534 638h132l182 122H352z" fill="#c6ad88"/>
+</svg>

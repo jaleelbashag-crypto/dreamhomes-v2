@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% block title %}User details | DreamHomes{% endblock %}
+{% block content %}
+<h2 class="page-title">User Details</h2>
+<div class="panel">
+  <table>
+    <tr><th>Full name</th><td>{{ user.full_name }}</td></tr>
+    <tr><th>Email</th><td>{{ user.email }}</td></tr>
+    <tr><th>Phone</th><td>{{ user.phone or '—' }}</td></tr>
+    <tr><th>Role</th><td>{{ user.role|title }}</td></tr>
+    <tr><th>Broker approval</th><td>{{ user.broker_status|title if user.broker_status else '—' }}</td></tr>
+    <tr><th>Status</th><td>{{ 'Active' if user.is_active else 'Inactive' }}</td></tr>
+    <tr><th>Created</th><td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else '—' }}</td></tr>
+  </table>
+  <p>
+    <a class="button" href="{{ url_for('admin.edit_user', user_id=user.id) }}">Edit user</a>
+    <a class="button button-secondary" href="{{ url_for('admin.user_management') }}">Back to users</a>
+  </p>
+</div>
+{% endblock %}

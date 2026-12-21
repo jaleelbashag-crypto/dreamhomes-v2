@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Modern DreamHomes residence</title>
+  <desc id="desc">A warm, sunlit modern home surrounded by trees and landscaped gardens.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9d1c5"/><stop offset="1" stop-color="#f0d7b2"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f1e8d8"/><stop offset="1" stop-color="#c9b99e"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#73988d"/><stop offset="1" stop-color="#294f48"/></linearGradient>
+    <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#758b6a"/><stop offset="1" stop-color="#3d5d4b"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="30"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1270" cy="174" r="95" fill="#ffe5ae" opacity=".8" filter="url(#soft)"/>
+  <circle cx="1270" cy="174" r="53" fill="#ffe9bb" opacity=".88"/>
+  <path d="M0 535c170-105 306-120 474-58 184 68 290 54 454-20 247-111 434-46 672 44v499H0z" fill="#82947a" opacity=".53"/>
+  <path d="M0 680c196-91 369-78 543-12 193 73 326 70 516-16 214-98 358-45 541 10v338H0z" fill="url(#ground)"/>
+  <g opacity=".8" fill="#42634d">
+    <path d="M104 652c10-107 8-169 0-236 46 36 76 72 92 116 11-71 42-129 87-172-5 72-1 135 20 195 37-54 81-85 133-103-36 57-58 122-72 196z"/>
+    <path d="M1247 625c12-98 5-157-5-221 47 35 78 71 96 114 8-66 37-119 79-163-4 68 0 126 21 183 32-48 73-77 122-94-31 53-51 111-64 178z"/>
+    <path d="M1398 669c8-73 5-117-2-165 35 26 58 53 71 85 7-49 28-89 59-122-3 50 0 94 15 137 24-36 54-57 91-70-24 39-39 83-49 133z"/>
+  </g>
+  <g>
+    <path d="M379 486 800 231l419 255v350H379z" fill="url(#wall)"/>
+    <path d="m329 496 471-303 471 303-34 51-437-280-437 280z" fill="#394940"/>
+    <path d="M448 525 800 299l351 226v286H448z" fill="#e4d8c3"/>
+    <path d="M800 299v512h351V525z" fill="#d2c2a8"/>
+    <path d="M493 549h230v262H493z" fill="url(#glass)"/>
+    <path d="M518 574h180v212H518z" fill="#b9d2c7" opacity=".63"/>
+    <path d="M608 549v262M493 672h230" stroke="#f4ead8" stroke-width="14"/>
+    <path d="M827 543h276v268H827z" fill="#f3eadc"/>
+    <path d="M856 571h218v240H856z" fill="url(#glass)"/>
+    <path d="M873 589h184v205H873z" fill="#91aa9c" opacity=".48"/>
+    <path d="M965 571v240" stroke="#e9ddca" stroke-width="12"/>
+    <path d="M811 543v268" stroke="#c8b99f" stroke-width="9"/>
+    <path d="M391 811h807v25H391z" fill="#5b6557"/>
+    <path d="M713 839h183l225 161H492z" fill="#d2bd9c" opacity=".88"/>
+    <path d="M790 838h28l-2 162h-26z" fill="#b4a083"/>
+  </g>
+  <g fill="#e6c995" opacity=".9">
+    <circle cx="364" cy="819" r="8"/><circle cx="399" cy="836" r="6"/><circle cx="1215" cy="846" r="8"/>
+    <circle cx="1265" cy="818" r="7"/><circle cx="275" cy="890" r="6"/><circle cx="1331" cy="896" r="6"/>
+  </g>
+  <path d="M0 936c220-62 398-59 618-9 254 57 454 51 705-13 104-26 193-28 277-11v97H0z" fill="#294a3b" opacity=".66"/>
+</svg>

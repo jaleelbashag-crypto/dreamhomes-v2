@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Broker dashboard | DreamHomes{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <span class="eyebrow">BROKER WORKSPACE</span>
+  <h1>Welcome, {{ session.get('user_name') }}</h1>
+  <p>Your broker account is approved. Manage your listings and requested visits here.</p>
+  <a class="btn btn-gold" href="{{ url_for('properties.add_property') }}">Add a property</a>
+</section>
+<section class="section">
+  <div class="section-heading"><h2>Your listings</h2></div>
+  {% if properties %}
+    <div class="property-grid">{% for p in properties %}{% include "properties/property_card.html" %}{% endfor %}</div>
+  {% else %}
+    <div class="empty-state"><h3>No listings yet</h3><p>Add your first property to get started.</p></div>
+  {% endif %}
+</section>
+<section class="section">
+  <div class="section-heading"><h2>Visit requests for your listings</h2></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Customer</th><th>Property</th><th>Visit date</th><th>Status</th></tr></thead>
+    <tbody>{% for booking in bookings %}
+      <tr><td>{{ booking.customer.full_name }}</td><td>{{ booking.property.title }}</td><td>{{ booking.visit_date.strftime('%Y-%m-%d %H:%M') if booking.visit_date else 'Not scheduled' }}</td><td>{{ booking.status|title }}</td></tr>
+    {% else %}<tr><td colspan="4">No visit requests for your listings yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}

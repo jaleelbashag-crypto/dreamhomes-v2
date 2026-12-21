@@ -1,0 +1,194 @@
+
+/* =========================================
+   DREAMHOMES - CUSTOMER PROFILE DESIGN
+========================================= */
+
+/* Page background and layout */
+.profile-page {
+    width: 100%;
+    min-height: 75vh;
+    padding: 35px 20px;
+    background: #f3f6fb;
+}
+
+/* Main heading */
+.profile-page .page-title {
+    color: #183153;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.profile-page .page-subtitle {
+    color: #78859a;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* Profile cards */
+.profile-page .profile-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    padding: 28px;
+    height: 100%;
+    box-shadow: 0 6px 24px rgba(25, 50, 85, 0.07);
+}
+
+/* Card title */
+.profile-page .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.profile-page .card-heading h5 {
+    color: #183153;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Profile icon */
+.profile-page .heading-icon {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eaf1ff;
+    color: #2456a6;
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+/* Role badge */
+.profile-page .role-badge {
+    background: #eaf1ff;
+    color: #2456a6;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* Labels */
+.profile-page .form-label {
+    display: block;
+    color: #344563;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Input and textarea */
+.profile-page .form-control {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #253858;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+/* Input focus */
+.profile-page .form-control:focus {
+    border-color: #3973c6;
+    box-shadow: 0 0 0 3px rgba(57, 115, 198, 0.13);
+    outline: none;
+}
+
+/* Read-only input */
+.profile-page .form-control[readonly] {
+    background-color: #f0f3f8 !important;
+    color: #65738a;
+}
+
+/* Textarea */
+.profile-page textarea.form-control {
+    min-height: 105px;
+    resize: vertical;
+}
+
+/* Buttons */
+.profile-page .btn {
+    min-height: 44px;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Save button */
+.profile-page .btn-primary {
+    background-color: #2456a6;
+    border: 1px solid #2456a6;
+    color: #ffffff;
+}
+
+.profile-page .btn-primary:hover {
+    background-color: #183f80;
+    border-color: #183f80;
+}
+
+/* Password button */
+.profile-page .btn-dark {
+    background-color: #183153;
+    border: 1px solid #183153;
+    color: #ffffff;
+}
+
+.profile-page .btn-dark:hover {
+    background-color: #10243d;
+    border-color: #10243d;
+}
+
+/* Password information */
+.profile-page .password-info {
+    background: #fff8e8;
+    border-left: 4px solid #e8ad36;
+    padding: 12px;
+    border-radius: 5px;
+    color: #7a602d;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+/* Responsive design */
+@media (max-width: 991px) {
+    .profile-page {
+        padding: 25px 15px;
+    }
+
+    .profile-page .profile-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-page .page-title {
+        font-size: 23px;
+    }
+
+    .profile-page .profile-card {
+        padding: 18px;
+    }
+
+    .profile-page .card-heading h5 {
+        font-size: 16px;
+    }
+
+    .profile-page .btn {
+        width: 100%;
+    }
+}

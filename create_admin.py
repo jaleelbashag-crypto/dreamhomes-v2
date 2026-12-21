@@ -1,33 +1,34 @@
 import getpass
-from dotenv import load_dotenv
-from werkzeug.security import generate_password_hash
-from db import get_db_connection
 
-load_dotenv()
+from myapplication import create_app
+from myapplication.extensions import db
+from myapplication.models import User
+from werkzeug.security import generate_password_hash
+
 
 def create():
+    app = create_app()
     print("Create DreamHomes administrator")
     name = input("Full name: ").strip()
     email = input("Email: ").strip().lower()
     password = getpass.getpass("Password (minimum 8 characters): ")
-    if not name or not email or len(password) < 8:
-        print("Name/email are required and password must be at least 8 characters.")
-        return
-    conn = get_db_connection()
-    cur = conn.cursor()
-    try:
-        cur.execute(
-            "INSERT INTO users (full_name,email,password_hash,role) VALUES (%s,%s,%s,'admin')",
-            (name, email, generate_password_hash(password))
+    if not name or "@" not in email or len(password) < 8:
+        raise SystemExit("Enter a name, valid email, and password with at least 8 characters.")
+
+    with app.app_context():
+        if User.query.filter_by(email=email).first():
+            raise SystemExit("An account already uses that email address.")
+        admin = User(
+            full_name=name,
+            email=email,
+            password=generate_password_hash(password),
+            role="admin",
+            is_active=True,
         )
-        conn.commit()
-        print("Administrator created successfully.")
-    except Exception as exc:
-        conn.rollback()
-        print(f"Could not create administrator: {exc}")
-    finally:
-        cur.close()
-        conn.close()
+        db.session.add(admin)
+        db.session.commit()
+    print("Administrator created successfully.")
+
 
 if __name__ == "__main__":
     create()

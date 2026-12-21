@@ -1,0 +1,53 @@
+{% extends "admin/base.html" %}
+{% block title %}User management | DreamHomes{% endblock %}
+{% block content %}
+<h2 class="page-title">User Management</h2>
+<div class="panel">
+  <form method="get" action="{{ url_for('admin.user_management') }}">
+    <div class="filter-section">
+      <input type="search" name="q" placeholder="Search name or email" value="{{ search_query }}">
+      <select name="status">
+        <option value="all" {% if status_filter == 'all' %}selected{% endif %}>All statuses</option>
+        <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+        <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactive</option>
+      </select>
+      <select name="role">
+        <option value="all" {% if role_filter == 'all' %}selected{% endif %}>All roles</option>
+        {% for key, value in roles.items() %}<option value="{{ key }}" {% if role_filter == key %}selected{% endif %}>{{ value }}</option>{% endfor %}
+      </select>
+      <button type="submit">Filter</button>
+      <a class="button button-secondary" href="{{ url_for('admin.user_management') }}">Clear</a>
+      <a class="button" href="{{ url_for('admin.add_user') }}">Add user</a>
+    </div>
+  </form>
+  <div style="overflow-x:auto">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Broker approval</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>{% for user in users %}
+        <tr>
+          <td>{{ user.full_name }}</td><td>{{ user.email }}</td><td>{{ user.phone or '—' }}</td>
+          <td>{{ roles.get(user.role, user.role)|title }}</td>
+          <td>
+            {% if user.role == 'broker' %}
+              <form method="post" action="{{ url_for('admin.update_broker_status', user_id=user.id) }}">
+                <select name="broker_status">
+                  {% for status in ['pending', 'approved', 'rejected'] %}<option value="{{ status }}" {% if user.broker_status == status %}selected{% endif %}>{{ status|title }}</option>{% endfor %}
+                </select>
+                <button type="submit">Save</button>
+              </form>
+            {% else %}—{% endif %}
+          </td>
+          <td>{{ 'Active' if user.is_active else 'Inactive' }}</td>
+          <td class="action-buttons">
+            <a class="action-btn action-view" href="{{ url_for('admin.user_details', user_id=user.id) }}">View</a>
+            <a class="action-btn action-edit" href="{{ url_for('admin.edit_user', user_id=user.id) }}">Edit</a>
+            {% if user.role != 'admin' %}
+              <form method="post" action="{{ url_for('admin.toggle_user_status', user_id=user.id) }}"><button type="submit">{% if user.is_active %}Deactivate{% else %}Activate{% endif %}</button></form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}<tr><td colspan="7">No users found.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

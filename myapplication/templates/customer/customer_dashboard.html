@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Customer dashboard | DreamHomes{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <span class="eyebrow">YOUR ACCOUNT</span>
+  <h1>Welcome, {{ session.get('user_name') }}</h1>
+  <p>Review your visit requests and contact our team.</p>
+</section>
+<section class="section">
+  <div class="section-heading"><h2>Your visit requests</h2></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Property</th><th>Visit date</th><th>Status</th><th>Request message</th></tr></thead>
+      <tbody>
+      {% for booking in bookings %}
+        <tr>
+          <td><a href="{{ url_for('properties.property_detail', property_id=booking.property.id) }}">{{ booking.property.title }}</a></td>
+          <td>{{ booking.visit_date.strftime('%Y-%m-%d %H:%M') if booking.visit_date else 'Not scheduled' }}</td>
+          <td>{{ booking.status|title }}</td>
+          <td>{{ booking.message or '—' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4">You have not requested a visit yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+<section class="section contact-section">
+  <div><span class="eyebrow dark">SUPPORT</span><h2>Service requests</h2></div>
+  <form method="post" action="{{ url_for('customer.dashboard') }}" class="contact-form">
+    <label>Category<select name="category"><option>Documentation</option><option>Payment Query</option><option>Site Visit</option><option>Property Maintenance</option><option>Other</option></select></label>
+    <input name="subject" placeholder="Subject" required>
+    <textarea name="description" placeholder="Describe how we can help" required></textarea>
+    <button class="btn btn-dark">Submit request</button>
+  </form>
+</section>
+<section class="section">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Category</th><th>Subject</th><th>Description</th><th>Status</th><th>Created</th></tr></thead>
+    <tbody>{% for service_request in service_requests %}
+      <tr><td>{{ service_request.category }}</td><td>{{ service_request.subject }}</td><td>{{ service_request.description }}</td><td>{{ service_request.status|replace('_', ' ')|title }}</td><td>{{ service_request.created_at.strftime('%Y-%m-%d') if service_request.created_at else '' }}</td></tr>
+    {% else %}<tr><td colspan="5">No service requests yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}
